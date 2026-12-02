@@ -5,10 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>B2B Travel Agency</title>
     <link href="css/bootstrap.min.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="css/main-style.css" rel="stylesheet">
     <link href="css/main-responsive-style.css" rel="stylesheet">
     <link href="css/home-style.css" rel="stylesheet">
     <link href="css/home-responsive-style.css" rel="stylesheet">
+	<link href="css/login-style.css" rel="stylesheet">
   </head>
   <body>
     <nav class="navbar navbar-expand-lg bg-body">
@@ -201,27 +203,216 @@ support the growth of the tourism industry.</div>
 </section>
 <!--login popup-->
 <div class="login-window shadow">
-	<div class="h3 blue-text text-center">Welcome Back!</div>
-    <div class="small text-center">Login to entering the information below</div>
-    <div class="border mt-3 rounded-3 p-2 ">
-    	<div class="small">Email Address</div>
-        <input name="" type="text" class="form-control border-0 p-0" placeholder="Enter your email address here">
-    </div>
-    <div class="border mt-2 rounded-3 p-2">
-    	<div class="small">Password</div>
-        <input name="" type="password" value="password" class="form-control border-0 p-0">
-    </div>
-    <div class="mt-3">
-        	<button class="btn btn-lg red-btn search-btn text-white w-100">Continue</button>
+	<!-- ============ SIGN IN VIEW ============ -->
+    <section id="signinView" class="view active">
+      <div class="auth-header">
+        <div>
+          <h1>Agent Portal Sign In</h1>
+          <p>Sign in with your registered Mobile Number</p>
         </div>
-        <p class="mt-3 mb-2 text-center">Forgot your password? <a href="#" class="fw-semibold">Reset Here</a></p>
-        <p class="text-center mb-0">Don’t have any account? <a href="../Registration/index.html" class="fw-semibold">Register Now!</a></p>
+        <div class="header-icon"><i class="bi bi-shield-fill-check"></i></div>
+      </div>
+
+      <div class="auth-body">
+        <form id="signinForm" novalidate>
+          <div class="d-flex justify-content-between align-items-baseline">
+            <label for="loginMobile" class="form-label">Mobile Number</label>
+            <span class="hint">10-digit Mobile</span>
+          </div>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person-vcard"></i></span>
+            <input type="tel" id="loginMobile" class="form-control" maxlength="10"
+                   inputmode="numeric" placeholder="Registered Mobile Number" autocomplete="username">
+          </div>
+          <div class="field-msg" id="loginMobileMsg"></div>
+
+          <div class="d-flex justify-content-between align-items-baseline mt-2">
+            <label for="loginPassword" class="form-label">Password</label>
+            <a class="link-brand small" id="toForgot">Forgot Password?</a>
+          </div>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-key"></i></span>
+            <input type="password" id="loginPassword" class="form-control"
+                   placeholder="Enter your password" autocomplete="current-password">
+            <button type="button" class="btn-eye" id="togglePassword" aria-label="Show password">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+          <div class="field-msg" id="loginPasswordMsg"></div>
+
+          <button type="submit" class="btn btn-brand mt-2">
+            Sign In <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </form>
+
+        <p class="text-center text-muted small mt-4 mb-3">
+          New Travel Partner?
+          <a href="#" class="link-brand">Create your agent account</a>
+        </p>
+
+        <div class="do-not-share">
+          <strong>DO NOT SHARE</strong> your Login details &amp; One-Time Password with anyone for any reason.
+        </div>
+      </div>
+    </section>
+	
+	<!-- ============ FORGOT PASSWORD VIEW ============ -->
+    <section id="forgotView" class="view">
+      <div class="auth-header">
+        <div class="d-flex gap-2">
+          <button type="button" class="back-btn" id="backArrow" aria-label="Back">
+            <i class="bi bi-arrow-left"></i>
+          </button>
+          <div>
+            <h1>Forgot Password</h1>
+            <p>Verify your registered mobile number</p>
+          </div>
+        </div>
+        <div class="header-icon"><i class="bi bi-phone"></i></div>
+      </div>
+
+      <div class="auth-body">
+        <p class="text-muted small mb-3">
+          Enter your registered 10-digit mobile and the security captcha to receive an OTP.
+        </p>
+
+        <form id="forgotForm" novalidate>
+          <label for="forgotMobile" class="form-label">Registered Mobile Number</label>
+          <div class="input-group">
+            <span class="input-group-text fw-semibold text-secondary">+91</span>
+            <input type="tel" id="forgotMobile" class="form-control" maxlength="10"
+                   inputmode="numeric" placeholder="10-digit Mobile Number">
+          </div>
+          <div class="field-msg" id="forgotMobileMsg"></div>
+
+          <label for="captchaInput" class="form-label mt-2">Security Captcha</label>
+          <div class="d-flex gap-2">
+            <input type="text" id="captchaInput" class="form-control flex-grow-1"
+                   placeholder="Enter Captcha" autocomplete="off" maxlength="5">
+            <div class="captcha-box" id="captchaText">WXHGU</div>
+            <button type="button" class="btn-refresh" id="refreshCaptcha" aria-label="Refresh captcha">
+              <i class="bi bi-arrow-clockwise"></i>
+            </button>
+          </div>
+          <div class="field-msg" id="captchaMsg"></div>
+
+          <button type="submit" class="btn btn-brand mt-2">Send Verification OTP</button>
+        </form>
+
+        <p class="text-center mt-4 mb-1">
+          <a class="link-brand small text-secondary" id="backToSignIn">Back to Sign In</a>
+        </p>
+      </div>
+    </section>
 </div>
 <div class="login-overlay"></div>
     <script src="js/bootstrap.bundle.min.js"></script>
      <script src="js/jquery-3.6.0.js"></script>
      
     <script src="js/custom.js"></script>
-    
+    <script>
+    $(function () {
+      var captcha = '';
+
+      /* ---------- helpers ---------- */
+      function showView(id) {
+        $('.view').removeClass('active');
+        $(id).addClass('active');
+      }
+
+      function generateCaptcha() {
+        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        captcha = '';
+        for (var i = 0; i < 5; i++) {
+          captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        $('#captchaText').text(captcha);
+        $('#captchaInput').val('');
+      }
+
+      function isValidMobile(v) { return /^[6-9]\d{9}$/.test(v); }
+
+      // allow digits only in mobile fields
+      $('#loginMobile, #forgotMobile').on('input', function () {
+        this.value = this.value.replace(/\D/g, '');
+      });
+
+      /* ---------- view switching ---------- */
+      $('#toForgot').on('click', function (e) {
+        e.preventDefault();
+        generateCaptcha();
+        showView('#forgotView');
+      });
+      $('#backArrow, #backToSignIn').on('click', function (e) {
+        e.preventDefault();
+        showView('#signinView');
+      });
+      $('#refreshCaptcha').on('click', generateCaptcha);
+
+      /* ---------- show / hide password ---------- */
+      $('#togglePassword').on('click', function () {
+        var $input = $('#loginPassword');
+        var show = $input.attr('type') === 'password';
+        $input.attr('type', show ? 'text' : 'password');
+        $(this).find('i').toggleClass('bi-eye', !show).toggleClass('bi-eye-slash', show);
+      });
+
+      /* ---------- sign in ---------- */
+      $('#signinForm').on('submit', function (e) {
+        e.preventDefault();
+        var mobile = $.trim($('#loginMobile').val());
+        var pass = $('#loginPassword').val();
+        var ok = true;
+
+        $('#loginMobileMsg, #loginPasswordMsg').text('');
+
+        if (!isValidMobile(mobile)) {
+          $('#loginMobileMsg').text('Enter a valid 10-digit mobile number.');
+          ok = false;
+        }
+        if (!pass) {
+          $('#loginPasswordMsg').text('Enter your password.');
+          ok = false;
+        }
+        if (!ok) return;
+
+        // TODO: replace with your real login request
+        // $.post('/api/login', { mobile: mobile, password: pass }, function (res) { ... });
+        alert('Signing in as ' + mobile);
+      });
+
+      /* ---------- forgot password ---------- */
+      $('#forgotForm').on('submit', function (e) {
+        e.preventDefault();
+        var mobile = $.trim($('#forgotMobile').val());
+        var cap = $.trim($('#captchaInput').val());
+        var ok = true;
+
+        $('#forgotMobileMsg, #captchaMsg').text('');
+
+        if (!isValidMobile(mobile)) {
+          $('#forgotMobileMsg').text('Enter a valid 10-digit mobile number.');
+          ok = false;
+        }
+        if (cap.toUpperCase() !== captcha) {
+          $('#captchaMsg').text('Captcha does not match. Try again.');
+          generateCaptcha();
+          ok = false;
+        }
+        if (!ok) return;
+
+        var $btn = $(this).find('button[type=submit]');
+        $btn.prop('disabled', true).text('Sending...');
+
+        // TODO: replace with your real "send OTP" request
+        setTimeout(function () {
+          $btn.prop('disabled', false).text('Send Verification OTP');
+          alert('OTP sent to +91 ' + mobile);
+        }, 800);
+      });
+
+      generateCaptcha();
+    });
+  </script>
   </body>
 </html>
