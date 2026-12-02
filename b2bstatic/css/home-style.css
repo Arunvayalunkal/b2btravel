@@ -7,6 +7,16 @@
 	min-height:450px;
 	background-color:#f8fbff;
 }
+.bnr-mascot{
+	position:absolute;
+	width:197px;
+	height:382px;
+	top:0px;
+	left:0px;
+	background:url(../images/captain-b2b.png) no-repeat center center;
+	background-size:contain;
+	z-index:10;
+}
 .bnr-flight{
 	position:absolute;
 	width:190px;
@@ -19,10 +29,10 @@
 }
 .bnr-fsearch{
 	position:absolute;
-	width:395px;
+	width:345px;
 	height:200px;
-	top:0px;
-	right:100px;
+	top:-17px;
+	right:80px;
 	background:url(../images/bnr-flight-search.svg) no-repeat center center;
 	background-size:contain;
 	z-index:20;

@@ -1,5 +1,8 @@
 /* Media Query for Mobile Devices */ 
 @media (max-width: 480px) {
+.navbar-brand img{
+	height:40px !important;
+}
 .navbar-collapse{
 	flex-basis: 0;
     flex-grow: 0;
@@ -12,19 +15,29 @@
 }
 
 .banner-section {
-  height: 785px;
+  height: 825px;
 }
 .mob-height{
-	height:410px;
+	height:379px;
+}
+.bnr-flight {
+	width: 160px;
+	top:0px;
+	right:0px;
 }
 .bnr-fsearch {
 	width:315px;
+	display:none;
 }
 .bnr-hotel{
-	right:200px;
+	right:113px;
+	width: 140px;
+	top: 120px;
 }
 .bnr-holiday{
 	right:23px;
+	width: 120px;
+    top: 241px;
 }
 .mid-section{
 	height:650px;

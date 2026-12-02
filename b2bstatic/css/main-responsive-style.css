@@ -11,6 +11,9 @@
 	height:100%;
 	padding:25px 10px 10px 10px;
 }
+.navbar-brand img{
+	height:40px !important;
+}
 .mobile-menu li{
 	float:none;
 }
